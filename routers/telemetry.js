@@ -94,4 +94,38 @@ router.get('/trust-score/:userId', async (req, res) => {
     }
 });
 
+router.get('/validate-location/:userId', async (req, res) => {
+    try {
+        const lastLog = await LocationLog.findOne({ 
+            where: { userId: req.params.userId }, 
+            order: [['createdAt', 'DESC']] 
+        });
+        if (!lastLog) return res.status(404).json({ error: "No location data found for user" });
+        res.json({ 
+            confidence_score: lastLog.confidence_score, 
+            status: lastLog.is_spoofed ? "Fraud Detected" : "Normal",
+            is_spoofed: lastLog.is_spoofed
+        });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+router.post('/geo-fence-check', async (req, res) => {
+    try {
+        const { user_id, latitude, longitude } = req.body;
+        // Hardcoded geo-fence center for demonstration purposes
+        const CENTER_LAT = 11.0;
+        const CENTER_LON = 77.0;
+        const RADIUS_KM = 50.0;
+        
+        const distKm = GeoValidationEngine.haversine(CENTER_LAT, CENTER_LON, latitude, longitude);
+        const isInside = distKm <= RADIUS_KM;
+        
+        res.json({ status: isInside ? "Inside boundary" : "Outside boundary", distance_km: distKm.toFixed(2) });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
 module.exports = router;
