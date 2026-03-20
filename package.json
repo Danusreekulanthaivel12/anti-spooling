@@ -1,0 +1,22 @@
+{
+  "name": "anti-spooling",
+  "version": "1.0.0",
+  "description": "GeoShield is a smart Anti-Spoofing Intelligence System designed to detect and prevent GPS location fraud using multi-layered verification and AI-based anomaly detection.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.1.1",
+    "node-fetch": "^3.3.2",
+    "sequelize": "^6.37.8",
+    "sqlite3": "^6.0.1"
+  }
+}
